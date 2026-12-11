@@ -1,47 +1,41 @@
 
 import os
 import xmlrpc.client
-from datetime import datetime, timezone, timedelta
 
-BLOG_ID = os.environ["FC2_BLOG_ID"]
-LOGIN_EMAIL = os.environ["FC2_LOGIN_EMAIL"]
+BLOG_ID = "0"
+USERNAME = os.environ["FC2_LOGIN_EMAIL"]
 PASSWORD = os.environ["FC2_PASSWORD"]
 
 ENDPOINT = "http://blog.fc2.com/xmlrpc.php"
 
 
 def main():
-    print("FC2 XML-RPC 接続テスト開始")
+    print("FC2 XML-RPC テスト開始")
 
     server = xmlrpc.client.ServerProxy(
         ENDPOINT,
         allow_none=True
     )
 
-    jst = timezone(timedelta(hours=9))
-    now = datetime.now(jst).strftime("%Y-%m-%d %H:%M")
-
-    article = {
+    post_data = {
         "title": "FC2自動投稿テスト",
-        "description": (
-            "<p>FC2ブログのXML-RPC自動投稿テストです。</p>"
-            f"<p>テスト日時：{now}</p>"
-        ),
-        "categories": [],
+        "description": "<p>XML-RPCによるテスト投稿です。</p>",
+        "categories": ["日記"],
+        "mt_keywords": "テスト,自動投稿",
     }
 
-    print("記事を投稿します")
+    # 最初は下書き保存
+    publish = False
 
-    result = server.metaWeblog.newPost(
+    post_id = server.metaWeblog.newPost(
         BLOG_ID,
-        LOGIN_EMAIL,
+        USERNAME,
         PASSWORD,
-        article,
-        True
+        post_data,
+        publish
     )
 
-    print("投稿成功")
-    print("記事ID:", result)
+    print("投稿成功 ID:", post_id)
 
 
 if __name__ == "__main__":
