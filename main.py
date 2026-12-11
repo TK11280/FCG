@@ -2,7 +2,7 @@
 import os
 import xmlrpc.client
 
-BLOG_ID = "0"
+BLOG_ID = os.environ["FC2_BLOG_ID"
 USERNAME = os.environ["FC2_LOGIN_EMAIL"]
 PASSWORD = os.environ["FC2_PASSWORD"]
 
