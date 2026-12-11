@@ -9,6 +9,7 @@ PASSWORD = os.environ["FC2_PASSWORD"]
 
 ENDPOINT = "http://blog.fc2.com/xmlrpc.php"
 
+
 def main():
     print("FC2 XML-RPC 接続テスト開始")
 
@@ -29,7 +30,7 @@ def main():
         "categories": [],
     }
 
-        print("記事を投稿します")
+    print("記事を投稿します")
 
     result = server.metaWeblog.newPost(
         BLOG_ID,
@@ -41,6 +42,7 @@ def main():
 
     print("投稿成功")
     print("記事ID:", result)
+
 
 if __name__ == "__main__":
     main()
