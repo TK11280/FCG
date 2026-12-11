@@ -4,6 +4,7 @@ import xmlrpc.client
 from datetime import datetime, timezone, timedelta
 
 BLOG_ID = os.environ["FC2_BLOG_ID"]
+LOGIN_EMAIL = os.environ["FC2_LOGIN_EMAIL"]
 PASSWORD = os.environ["FC2_PASSWORD"]
 
 ENDPOINT = "http://blog.fc2.com/xmlrpc.php"
@@ -28,11 +29,11 @@ def main():
         "categories": [],
     }
 
-    print("記事を投稿します")
+        print("記事を投稿します")
 
     result = server.metaWeblog.newPost(
         BLOG_ID,
-        BLOG_ID,
+        LOGIN_EMAIL,
         PASSWORD,
         article,
         True
