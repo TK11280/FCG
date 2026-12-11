@@ -24,5 +24,6 @@ jobs:
       - name: Run FC2 test
         env:
           FC2_BLOG_ID: ${{ secrets.FC2_BLOG_ID }}
+          FC2_LOGIN_EMAIL: ${{ secrets.FC2_LOGIN_EMAIL }}
           FC2_PASSWORD: ${{ secrets.FC2_PASSWORD }}
         run: python main.py
